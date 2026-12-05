@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Freeze the exported `currencies` and `discontinuedCurrencies` arrays. `readonly` is erased at runtime, so a consumer could previously write to the very arrays the library reads, changing what every other caller in the process saw
 - Correct the `curency` typo in the error message raised for an entry with no currency attribute; it now reads `Expected currency to be a string`
 
+### Security
+
+- Require fast-xml-parser 5.12.1 or later instead of 5.3.0. The old range still admitted releases with denial-of-service flaws in the parser, among them unbounded DOCTYPE entity expansion ([GHSA-jmr7-xgp7-cmfj](https://github.com/advisories/GHSA-jmr7-xgp7-cmfj)) and numeric entity expansion ([GHSA-8gc5-j5rx-235r](https://github.com/advisories/GHSA-8gc5-j5rx-235r)), up to the quadratic-time attribute scan fixed in 5.12.1 ([GHSA-7cfw-w2rf-f3jc](https://github.com/advisories/GHSA-7cfw-w2rf-f3jc))
+
 ## [6.0.0] - 2026-09-05
 
 ### Added
