@@ -1,0 +1,11 @@
+# Security updates only: the limit of 0 turns off routine version updates.
+# `increase` makes a security fix raise the declared range of a direct
+# dependency, not just the lockfile, which is not published (see #81).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: increase
+    open-pull-requests-limit: 0
